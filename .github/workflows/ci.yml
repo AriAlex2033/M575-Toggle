@@ -1,0 +1,34 @@
+name: macOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check build scripts
+        run: |
+          /bin/zsh -n ./build.sh
+          /bin/bash -n ./scripts/release.sh
+          /usr/bin/plutil -lint Info.plist
+      - name: Run hardware-independent tests
+        run: ./test.sh
+      - name: Build and verify both architectures
+        run: |
+          ARCHS='arm64 x86_64' OUTPUT_DIR="$PWD/build" ./build.sh
+          app="build/M575 Toggle.app"
+          /usr/bin/lipo -archs "$app/Contents/MacOS/M575Toggle" | grep -Eq '^(arm64 x86_64|x86_64 arm64)$'
+          /usr/bin/codesign --verify --all-architectures --deep --strict "$app"
+          /usr/bin/plutil -lint "$app/Contents/Info.plist"
+          test -s "$app/Contents/Resources/M575.icns"
+          test -s "$app/Contents/Resources/M575 Toggle.dpi575"

@@ -1,0 +1,41 @@
+# Local builds, candidates and release artifacts
+/build/
+/dist/
+.build/
+DerivedData/
+*.app/
+*.dSYM/
+*.o
+*.swiftmodule
+*.zip
+*.dmg
+*.pkg
+*.sha256
+
+# macOS, IDE state and local diagnostics
+.DS_Store
+._*
+*.xcuserstate
+xcuserdata/
+*.log
+*.crash
+*.ips
+*.db
+*.db-wal
+*.db-shm
+speeds.json
+
+# Signing credentials and local settings
+.env
+.env.*
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.keychain
+*.keychain-db
+*.provisionprofile
+*.mobileprovision
+notary*.json

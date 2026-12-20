@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="64" viewBox="0 0 480 64" role="img" aria-labelledby="title">
+  <title id="title">下载 macOS 版 · Download for macOS</title>
+  <rect x=".5" y=".5" width="479" height="63" rx="12" fill="#00e6d1" stroke="#008f82" stroke-opacity=".46"/>
+  <g fill="none" stroke="#08243a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 18.5v18m-7.5-7L43 37l7.5-7.5"/>
+    <path d="M30 37.5v3.25A4.25 4.25 0 0 0 34.25 45h17.5A4.25 4.25 0 0 0 56 40.75V37.5"/>
+  </g>
+  <g fill="#08243a" text-anchor="middle" font-weight="700" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="142" y="39" textLength="132" lengthAdjust="spacingAndGlyphs">下载 macOS 版</text>
+    <circle cx="225" cy="32" r="2.4"/>
+    <text x="345" y="39" textLength="202" lengthAdjust="spacingAndGlyphs">Download for macOS</text>
+  </g>
+</svg>
