@@ -90,7 +90,7 @@ private struct ActionStyle: ButtonStyle {
     }
 }
 
-private struct ButtonSetup: View {
+private struct ManualSetup: View {
     @ObservedObject var model: SettingsModel
     @State private var copied = false
     @State private var missing = false
@@ -109,7 +109,7 @@ private struct ButtonSetup: View {
         let path = file.map { ActionFile.pickerPath($0) } ?? ""
         VStack(alignment: .leading, spacing: 13) {
             HStack {
-                Text(model.t("setup")).font(.system(size: 17, weight: .semibold))
+                Text(model.t("bindManual")).font(.system(size: 17, weight: .semibold))
                 Spacer()
                 if let file {
                     Button {
@@ -170,6 +170,84 @@ private struct ButtonSetup: View {
     }
 }
 
+private struct ButtonSetup: View {
+    @ObservedObject var model: SettingsModel
+    @ObservedObject var binding = OptionsBinding.shared
+    @Binding var selection: MouseKey
+    @State private var manual = false
+
+    var body: some View {
+        if manual {
+            VStack(spacing: 0) {
+                Button { manual = false } label: {
+                    Label(model.t("setup"), systemImage: "chevron.left")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .foregroundStyle(Palette.aqua)
+                }.buttonStyle(.plain).padding(.horizontal, 20).padding(.top, 16)
+                ManualSetup(model: model)
+            }.frame(width:454).background(Palette.charcoal)
+        } else {
+            VStack(alignment: .leading, spacing: 15) {
+                HStack {
+                    Text(model.t("bindTitle")).font(.system(size: 17, weight: .semibold))
+                    Spacer()
+                    Text("Logi Options+").font(.system(size: 12, weight: .medium)).foregroundStyle(Palette.muted)
+                }
+                HStack(spacing: 8) {
+                    ForEach(MouseKey.allCases, id: \.self) { key in
+                        let chosen = selection == key
+                        let isBound = model.map.active.contains(key)
+                        Button {
+                            selection = key
+                            binding.message = ""; binding.detail = ""
+                        } label: {
+                            VStack(spacing: 6) {
+                                HStack(spacing:5) {
+                                    if isBound { Image(systemName:"checkmark.circle.fill").foregroundStyle(Palette.lime) }
+                                    Text(model.t(key.rawValue)).font(.system(size: 13, weight:.semibold))
+                                }
+                                Text(model.t(Diagram(map:model.map, manual:nil).label(key)))
+                                    .font(.system(size:12)).foregroundStyle(chosen ? Palette.aqua : Palette.muted)
+                            }.lineLimit(1).minimumScaleFactor(0.72).padding(.horizontal,4)
+                            .frame(maxWidth:.infinity).frame(height:68)
+                            .background(chosen ? Palette.aqua.opacity(0.09) : .black, in: RoundedRectangle(cornerRadius:6))
+                            .overlay(RoundedRectangle(cornerRadius:6).stroke(chosen ? Palette.aqua : Palette.track,lineWidth:1.5))
+                            .contentShape(Rectangle())
+                        }.buttonStyle(.plain).accessibilityAddTraits(chosen ? .isSelected : [])
+                    }
+                }
+                Text(model.t("bindNote")).font(.system(size:13)).lineSpacing(2)
+                    .fixedSize(horizontal:false,vertical:true)
+                if !binding.message.isEmpty {
+                    Text(model.t(binding.message) + binding.detail)
+                        .font(.system(size:13,weight:.medium)).lineSpacing(2)
+                        .foregroundStyle(binding.working ? Palette.aqua : binding.message=="bindSuccess" ? Palette.lime : .orange)
+                        .fixedSize(horizontal:false,vertical:true)
+                }
+                if binding.message == "bindPermission" {
+                    Button { binding.accessibility() } label: {
+                        Label(model.t("bindAccess"),systemImage:"accessibility").foregroundStyle(Palette.aqua)
+                    }.buttonStyle(.plain)
+                }
+                HStack {
+                    Button { manual = true } label: {
+                        Text(model.t("bindManual")).padding(.horizontal, 8)
+                    }.buttonStyle(ActionStyle(textOnly:true))
+                    Spacer()
+                    Button { binding.start(selection, model:model) } label: {
+                        Text(model.t(model.map.active.contains(selection) ? "bindEdit" : "bindAction") + " · " + model.t(selection.rawValue))
+                            .minimumScaleFactor(0.75).frame(minWidth:158).padding(.horizontal,14)
+                    }.buttonStyle(ActionStyle(primary:true))
+                }
+                Divider()
+                Text(model.t("backgroundHint")).font(.system(size:12)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal:false,vertical:true)
+            }.disabled(binding.working).frame(width:418).padding(20)
+                .background(Palette.charcoal).foregroundStyle(.white).preferredColorScheme(.dark)
+        }
+    }
+}
+
 private struct DeviceView: View {
     @ObservedObject var model:SettingsModel
     // Read the currently installed device artwork at runtime, without copying it into the app.
@@ -183,6 +261,8 @@ private struct DeviceView: View {
         return nil
     }()
     @State private var showSetup = false
+    @State private var selectedKey: MouseKey = .front
+    @ObservedObject private var binding = OptionsBinding.shared
     private func marker(_ key: MouseKey, _ x: CGFloat, _ y: CGFloat) -> some View {
         Circle().stroke(model.diagram.highlighted.contains(key) ? Palette.aqua : .white, lineWidth: 2)
             .frame(width: 14, height: 14).position(x: x, y: y).accessibilityHidden(true)
@@ -192,7 +272,7 @@ private struct DeviceView: View {
         let active = diagram.highlighted.contains(key)
         let name = model.t(diagram.label(key))
         return Button {
-            if active { model.previewOther() } else { showSetup = true }
+            if active { model.previewOther() } else { selectedKey = key; binding.message = ""; binding.detail = ""; showSetup = true }
         } label: {
             Text(name).font(.system(size: 15, weight: .regular))
                 .lineLimit(1).minimumScaleFactor(0.78)
@@ -231,6 +311,7 @@ private struct DeviceView: View {
                 }
             }
         }.frame(width: 532, height: 548)
+
     }
     var body:some View {
         ZStack {
@@ -259,18 +340,27 @@ private struct DeviceView: View {
                         .overlay(RoundedRectangle(cornerRadius:4).stroke(Palette.track))
                     }.buttonStyle(.plain).help(model.t("refreshHelp"))
                     Spacer(minLength: 12)
-                    Button { model.updateMap(); showSetup.toggle() } label: {
+                    Button {
+                        model.updateMap()
+                        selectedKey = binding.lastKey ?? MouseKey.allCases.first(where:{ model.map.active.contains($0) }) ?? .front
+                        if binding.message == "bindSuccess" { binding.message = ""; binding.detail = "" }
+                        showSetup.toggle()
+                    } label: {
                         HStack(spacing: 7) {
                             Image(systemName: "computermouse")
                             Text(model.t("setup")).minimumScaleFactor(0.83)
                         }.padding(.horizontal, 12)
                     }.buttonStyle(ActionStyle())
                     .popover(isPresented: $showSetup, arrowEdge: .top) {
-                        ButtonSetup(model: model)
+                        ButtonSetup(model:model, selection:$selectedKey)
                     }
                 }.padding(.horizontal, 30).padding(.bottom, 24)
             }
         }.frame(width: 532, height: 548)
+        .onChange(of:binding.working) { working in
+            if working { showSetup = false }
+            else if NSApp.isActive { showSetup = true }
+        }
     }
 }
 
@@ -367,7 +457,7 @@ struct Panel:View {
                     HStack(spacing:18) {
                         Button(model.t("reset")) {field=nil;model.setDefaults()}.buttonStyle(ActionStyle(textOnly:true))
                         Spacer()
-                        Button { NSApp.terminate(nil) } label: {
+                        Button { NSApp.mainWindow?.performClose(nil) } label: {
                             Text(model.t("close")).frame(width:82)
                         }.buttonStyle(ActionStyle())
                             .help(model.t(model.changed || model.testSlot != nil ? "discard" : "closeWindow") + " (⌘W)")

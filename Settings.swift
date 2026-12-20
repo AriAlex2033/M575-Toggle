@@ -8,7 +8,7 @@ struct Reply: Decodable {
 }
 
 enum Device {
-    static let queue = DispatchQueue(label: "local.ari.M575Toggle.hid", qos: .userInitiated)
+    static let queue = DispatchQueue(label: "local.ari.M575Toggle.hid", qos: .userInteractive)
     static func run(_ args: [String]) -> Reply? {
         try? JSONDecoder().decode(Reply.self, from: M575Command(args))
     }
@@ -63,7 +63,6 @@ final class SettingsModel: NSObject, ObservableObject {
         strings = Strings(choice)
         super.init()
         let center = NotificationCenter.default
-        center.addObserver(self, selector: #selector(activated), name: NSApplication.didBecomeActiveNotification, object: nil)
         center.addObserver(self, selector: #selector(updateStrings), name: NSLocale.currentLocaleDidChangeNotification, object: nil)
     }
     @objc private func updateStrings() {
@@ -80,15 +79,17 @@ final class SettingsModel: NSObject, ObservableObject {
             }
         }
     }
-    @objc private func activated() {
+    func activated() {
         updateStrings()
+        // Panel.onAppear performs the initial read for each settings window.
+        guard loaded else { return }
         updateMap()
         if !busy && Date().timeIntervalSince(updated) > 1 { request(["--status"]) }
     }
     func buttonPressed(_ result: Reply?) {
-        cancelTrial()
         success = ""
         if let r = result, r.ok {
+            cancelTrial()
             dpi = r.dpi
             warning = ""
             updated = Date()
@@ -124,14 +125,16 @@ final class SettingsModel: NSObject, ObservableObject {
         guard valid else { return }
         request(["--save",String(numbers[0]),String(numbers[1]),String((testSlot ?? -1) + 1),String(trial)])
     }
-    func close(_ callback: @escaping () -> Void) {
-        if busy { closing = callback; return }
+    func readyToClose(retry: @escaping () -> Void) -> Bool {
+        if busy { closing = retry; return false }
         if trial > 0 && original > 0 && original != trial {
             let args = ["--restore", String(original),String(trial)]
             cancelTrial()
-            closing = callback
+            closing = retry
             request(args)
-        } else { callback() }
+            return false
+        }
+        return true
     }
     private func request(_ args: [String], index: Int? = nil) {
         guard !busy else { return }
@@ -163,7 +166,7 @@ final class SettingsModel: NSObject, ObservableObject {
                 } else { self.warning = "error.read" }
                 if let callback = self.closing {
                     self.closing = nil
-                    self.close(callback)
+                    callback()
                 }
             }
         }
@@ -171,34 +174,39 @@ final class SettingsModel: NSObject, ObservableObject {
 }
 
 final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
-    lazy var model = SettingsModel()
-    var window: NSWindow?
-    var canQuit = false
+    private var model: SettingsModel?
+    private var window: NSWindow?
+    private var reopenAfterClose = false
     private var receivedAction = false
     private var pendingActions = 0
     private var terminating = false
     private var ready = false
 
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
+        receivedAction = true
         let action = ActionFile.url?.resolvingSymlinksInPath()
-        guard let action, filenames.count == 1, URL(fileURLWithPath:filenames[0]).resolvingSymlinksInPath() == action else {
+        guard !terminating, let action, filenames.count == 1, URL(fileURLWithPath:filenames[0]).resolvingSymlinksInPath() == action else {
             sender.reply(toOpenOrPrint:.failure)
-            if window == nil && pendingActions == 0 { NSApp.terminate(nil) }
+            if !ready && pendingActions == 0 { sender.terminate(nil) }
             return
         }
-        receivedAction = true
         pendingActions += 1
         sender.reply(toOpenOrPrint:.success)
         Device.queue.async {
             let result = Device.run(["--toggle"])
             DispatchQueue.main.async {
                 self.pendingActions -= 1
-                if self.window != nil { self.model.buttonPressed(result) }
-                if self.pendingActions == 0 && self.window == nil { NSApp.terminate(nil) }
+                self.model?.buttonPressed(result)
+                self.finishClosing()
             }
         }
     }
     func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool { false }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    func applicationDidBecomeActive(_ notification: Notification) {
+        guard window != nil, pendingActions == 0 else { return }
+        model?.activated()
+    }
     func applicationShouldHandleReopen(_ sender:NSApplication, hasVisibleWindows:Bool) -> Bool {
         if ready { showSettings() }
         return false
@@ -208,6 +216,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if !receivedAction { showSettings() }
     }
     private func updateMenu() {
+        guard let model else { return }
         let menu = NSMenu(), root = NSMenuItem(), edit = NSMenuItem()
         menu.addItem(root)
         menu.addItem(edit)
@@ -223,12 +232,17 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.mainMenu = menu
     }
     private func showSettings() {
-        NSApp.setActivationPolicy(.regular)
+        guard !terminating else { return }
         if let window {
             window.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps:true)
             return
         }
+        // Wait for an earlier preview to be restored before reading current DPI.
+        guard model == nil else { reopenAfterClose = true; return }
+        NSApp.setActivationPolicy(.regular)
+        let model = SettingsModel()
+        self.model = model
         model.languageDidChange = { [weak self] in self?.updateMenu() }
         updateMenu()
         let hosting=NSHostingView(rootView:Panel(model:model))
@@ -252,18 +266,31 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.makeFirstResponder(nil)
         NSApp.activate(ignoringOtherApps:true)
     }
-    func windowShouldClose(_ sender:NSWindow)->Bool {
-        NSApp.terminate(nil)
-        return false
+    func windowWillClose(_ notification: Notification) {
+        window = nil
+        model?.languageDidChange = nil
+        NSApp.mainMenu = nil
+        NSApp.setActivationPolicy(.accessory)
+        finishClosing()
+    }
+    private func finishClosing() {
+        // A real button press takes precedence over undoing a preview. Recheck
+        // pending actions after every in-flight operation, including a save.
+        guard window == nil, pendingActions == 0 else { return }
+        if let model, !model.readyToClose(retry: { [weak self] in self?.finishClosing() }) { return }
+        model = nil
+        if terminating {
+            DispatchQueue.main.async { NSApp.reply(toApplicationShouldTerminate:true) }
+        } else if reopenAfterClose {
+            reopenAfterClose = false
+            showSettings()
+        }
     }
     func applicationShouldTerminate(_ sender:NSApplication)->NSApplication.TerminateReply {
-        if canQuit || window == nil { return .terminateNow }
         if terminating { return .terminateLater }
+        guard model != nil || pendingActions > 0 else { return .terminateNow }
         terminating = true
-        model.close {
-            self.canQuit=true
-            DispatchQueue.main.async { sender.reply(toApplicationShouldTerminate:true) }
-        }
+        window?.close()
         return .terminateLater
     }
 }

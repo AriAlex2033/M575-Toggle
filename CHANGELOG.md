@@ -1,18 +1,30 @@
-# M575 Toggle 3.2.2
+# M575 Toggle 3.3.0
 
-[Setup](README.md) · [中文使用说明](使用说明.md)
+[English guide](docs/Guide.md) · [Quick start / 双语图解](output/pdf/M575-Toggle-Quick-Start.pdf) · [中文使用说明](使用说明.md)
+
+## 3.3.0 · English
+
+- In **Button setup**, select the front button, rear button or wheel click and choose **Bind in Options+**. The app opens the M575 button page, sets **Open File** and checks the saved path. This replaces the selected global action. Any other speed buttons remain assigned. An app-specific profile can still override the global setting.
+- Allow Accessibility for M575 Toggle if you want automatic setup. Leave Options+ in front until it finishes. If setup stops, Options+ may already show **Open File** with no file selected. Finish that assignment via **Manual setup** or restore the previous action in Options+. Switching itself requires no Accessibility permission.
+- Closing the window keeps M575 Toggle ready in the background. Reopen it and press **⌘Q** to quit completely. The first press after a full quit starts the app again and can take longer.
+
+## 3.3.0 · 简体中文
+
+- 打开「按键设置」，选前键、后键或滚轮中键，再点「自动绑定」。软件会打开 Options+ 的 M575 按钮页，设置「打开文件」并核对保存的路径。只替换所选按键的全局动作。其他已绑定的切速键会保留，单独为某个应用设置的动作仍可能覆盖全局配置。
+- 自动绑定需要为 M575 Toggle 开启「辅助功能」。请等设置完成后再切换窗口。若中途停止，所选键可能已经变成「打开文件」，但仍显示「未选择文件」。这时请通过「手动设置」补全路径，或在 Options+ 中恢复原动作。日常切速无需这项权限。
+- 关窗后软件在后台待命。重新打开设置并按 **⌘Q** 可完全退出。完全退出后的第一次按键会重新启动程序，可能较慢。
 
 ## 3.2.2 · English
 
 - **Button setup → Copy full path** copies the absolute path to the action file on this Mac. This fixes a case where Options+ kept a literal `~/` and the button appeared assigned but did nothing.
 - The diagram flags invalid paths to the action file in the global Options+ profile. M575 Toggle leaves your assignments untouched.
-- **Upgrading from 3.2.1?** For each affected button, choose **Open File → Edit** in Options+. Click the black field above **Browse File**, press **⌘A** then **⌘V** to replace the old path with the new copy and click **OK** at the bottom. Press twice to verify. See the [illustrated guide](output/pdf/M575-Toggle-Quick-Start.pdf).
+- **Upgrading from 3.2.1?** For each affected button, choose **Open File → Edit** in Options+. Click the black field above **Browse File**, press **⌘A** then **⌘V** to replace the old path with the new copy and click **OK** at the bottom. Press twice to verify. See the [illustrated guide](https://github.com/AriAlex2033/M575-Toggle/blob/v3.2.2/output/pdf/M575-Toggle-Quick-Start.pdf).
 
 ## 3.2.2 · 简体中文
 
 - 「按键设置 → 复制完整路径」改为复制这台 Mac 上动作文件的绝对路径，修复 Options+ 原样保存 `~/` 后看似已绑定、按键却没有反应的问题。
 - 应用会提示 Options+ 全局配置中的无效动作文件路径，不会自动修改已有绑定。
-- **从 3.2.1 升级时**，请重新复制完整路径。在 Options+ 中点失效按键的「打开文件 → 编辑」，点击「浏览文件」上方的黑色输入框，按 **⌘A** 全选、**⌘V** 替换，再点底部「确定」。按两次实体键确认能切回原档。详见[双语图解](output/pdf/M575-Toggle-Quick-Start.pdf)。
+- **从 3.2.1 升级时**，请重新复制完整路径。在 Options+ 中点失效按键的「打开文件 → 编辑」，点击「浏览文件」上方的黑色输入框，按 **⌘A** 全选、**⌘V** 替换，再点底部「确定」。按两次实体键确认能切回原档。详见[双语图解](https://github.com/AriAlex2033/M575-Toggle/blob/v3.2.2/output/pdf/M575-Toggle-Quick-Start.pdf)。
 
 ## 3.2.1 · English
 

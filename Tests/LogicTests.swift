@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 
 @main
 struct LogicTests {
@@ -19,6 +20,22 @@ struct LogicTests {
         for invalid in ["~/" + suffix, "\\~/" + suffix, "Applications/Mouse", "/bad\0/path"] {
             precondition(ActionFile.resolve(invalid) == nil)
         }
+        let pins = [CGRect(x: 830, y: 375, width: 98, height: 48),
+                    CGRect(x: 675, y: 260, width: 160, height: 105),
+                    CGRect(x: 610, y: 390, width: 130, height: 60)]
+        for (index, key) in [MouseKey.middle, .front, .back].enumerated() {
+            precondition(AssignmentLayout.index(for: key, frames: pins) == index)
+            precondition(AssignmentLayout.index(for: key, frames: pins.map { $0.offsetBy(dx: -1200, dy: -400) }) == index)
+            precondition(AssignmentLayout.index(for: key, frames: [pins[0],pins[2],pins[1]]) == nil)
+            precondition(AssignmentLayout.index(for: key, frames: [pins[1],pins[0],pins[2]]) == nil)
+            precondition(AssignmentLayout.index(for: key, frames: [.zero,pins[1],pins[2]]) == nil)
+            precondition(AssignmentLayout.index(for: key, frames: [pins[0],pins[1]]) == nil)
+        }
+        precondition(AssignmentLayout.isFileAction("打开文件 未选择文件 编辑", label: "打开文件"))
+        precondition(AssignmentLayout.isFileAction("OPEN FILE M575 Toggle.dpi575", label: "Open file"))
+        precondition(!AssignmentLayout.isFileAction("打开文件夹 编辑", label: "打开文件"))
+        precondition(!AssignmentLayout.isFileAction("Open folder", label: "Open file"))
+        print("Button geometry and file action checks passed")
         let legacy = ButtonMap(available: true, invalidPaths: [.front])
         for manual in [nil, MouseKey.front] {
             let diagram = Diagram(map: legacy, manual: manual)
@@ -77,7 +94,9 @@ struct LogicTests {
         let english = Strings.read(.en, from: resources)
         let keys = Set(english.keys)
         precondition(keys.count >= 82 && labelKeys.isSubset(of: keys))
-        precondition(Set(["copyPath","pasteStep","dynamicPathHint","invalidPath"]).isSubset(of: keys))
+        precondition(Set(["copyPath","pasteStep","dynamicPathHint","invalidPath","bindTitle","bindAction",
+            "bindEdit","bindNote","bindManual","bindAccess","bindPermission","bindSuccess","bindProgress",
+            "bindSafety","bindPage","bindUnverified","bindUnavailable","backgroundHint"]).isSubset(of: keys))
         let errors = try String(contentsOf: root.appendingPathComponent("Toggle.m"), encoding: .utf8).components(separatedBy: "\"")
             .filter { $0.hasPrefix("error.") }
         precondition(!errors.isEmpty && Set(errors).isSubset(of: keys))

@@ -1,6 +1,7 @@
 // Local momentary DPI toggle for Logitech ERGO 575B over Bluetooth LE.
 // Use a shared, non-exclusive HID++ connection. No event tap or key mapping.
 #import "Toggle.h"
+#import <IOKit/IOKitLib.h>
 #import <IOKit/hid/IOHIDManager.h>
 #include <sys/file.h>
 #include <unistd.h>
@@ -40,7 +41,8 @@ static BOOL query(IOHIDDeviceRef dev, Pending *p, uint8_t feature, int fn, int a
 }
 static int readDPI(IOHIDDeviceRef dev, Pending *p, uint8_t f) {
     if (!query(dev,p,f,2,0,0,0) || p->payload[0]) return -1;
-    return ((int)p->payload[1] << 8) | p->payload[2];
+    int dpi = ((int)p->payload[1] << 8) | p->payload[2];
+    return dpi >= 100 && dpi <= 2000 ? dpi : -1;
 }
 static BOOL valid(int v) { return v>=100 && v<=2000 && v%50==0; }
 typedef struct { int a,b; } Pair;
@@ -51,8 +53,18 @@ typedef struct {
     Pair pair, requested;
     int before,after,target,expected;
     BOOL ok,saved;
+    uint64_t writeAck;
 } Operation;
+typedef struct {
+    uint64_t entryID;
+    uint8_t index;
+} DPIFeature;
 static NSString *operate(Operation *o) {
+    // Serialized by device.lock. Reuse only the feature index, never the DPI
+    // or an open HID handle. Any failure leaves the next request uncached.
+    static DPIFeature cached;
+    DPIFeature previous = cached;
+    cached = (DPIFeature){0};
     IOHIDManagerRef manager = IOHIDManagerCreate(kCFAllocatorDefault,0);
     if (!manager) return @"error.hid";
     IOHIDManagerSetDeviceMatching(manager, (__bridge CFDictionaryRef)
@@ -65,17 +77,25 @@ static NSString *operate(Operation *o) {
     IOReturn ret = IOHIDDeviceOpen(dev,0);
     if (ret == kIOReturnNotPermitted) return @"error.permission";
     if (ret) return @"error.open";
+    uint64_t entryID = 0;
+    io_service_t service = IOHIDDeviceGetService(dev);
+    if (service && IORegistryEntryGetRegistryEntryID(service,&entryID) != KERN_SUCCESS) entryID = 0;
+    uint8_t f = entryID && entryID == previous.entryID ? previous.index : 0;
     uint8_t input[64] = {0};
     Pending p = {0};
     IOHIDDeviceRegisterInputReportCallback(dev,input,sizeof input,reply,&p);
     IOHIDDeviceScheduleWithRunLoop(dev,CFRunLoopGetCurrent(),kCFRunLoopDefaultMode);
     NSString *result = @"error.feature";
     do {
-        // Look up 0x2201 on this device. Do not assume its firmware feature index.
-        if (!query(dev,&p,0,0,0x22,0x01,0) || !p.payload[0]) break;
-        const uint8_t f = p.payload[0];
-        int before = readDPI(dev,&p,f);
-        if (before < 100 || before > 2000) { result = @"error.read"; break; }
+        // A fresh read is mandatory, even on a cache hit. Rediscover 0x2201
+        // on a new connection or if the cached index no longer answers.
+        int before = f ? readDPI(dev,&p,f) : -1;
+        if (before < 0) {
+            if (!query(dev,&p,0,0,0x22,0x01,0) || !p.payload[0]) break;
+            f = p.payload[0];
+            before = readDPI(dev,&p,f);
+            if (before < 0) { result = @"error.read"; break; }
+        }
         o->before = o->after = before;
         int next = before;
         switch (o->mode) {
@@ -102,10 +122,11 @@ static NSString *operate(Operation *o) {
         int actual = -1;
         // A retry always writes the same target. Never invert twice on a timeout.
         for (int i=0;i<2;i++) {
-            query(dev,&p,f,3,0,next >> 8,next & 255);
+            if (query(dev,&p,f,3,0,next >> 8,next & 255) && !o->writeAck)
+                o->writeAck = nowMs();
             actual = readDPI(dev,&p,f);
             if (actual == next) break;
-            usleep(30000);
+            if (i == 0) usleep(30000);
         }
         o->ok = actual == next;
         o->after=actual;
@@ -113,6 +134,7 @@ static NSString *operate(Operation *o) {
     } while (0);
     IOHIDDeviceUnscheduleFromRunLoop(dev,CFRunLoopGetCurrent(),kCFRunLoopDefaultMode);
     IOHIDDeviceClose(dev,0);
+    if (o->ok && entryID) cached = (DPIFeature){entryID,f};
     return result;
 }
 static NSData *resultData(Operation o, NSString *message) {
@@ -182,8 +204,10 @@ NSData *M575Command(NSArray<NSString *> *arguments) {
     NSString *res=operate(&o);
     if (o.saved) o.pair=o.requested;
     if (o.mode==Toggle) {
-        NSString *line=[NSString stringWithFormat:@"%@  %@  (%llu ms)\n",
-                        [NSDate date],res,(unsigned long long)(nowMs()-start)];
+        uint64_t total = nowMs()-start;
+        NSString *ack = o.writeAck ? [NSString stringWithFormat:@"%llu ms",(unsigned long long)(o.writeAck-start)] : @"n/a";
+        NSString *line=[NSString stringWithFormat:@"%@  %@  write_ack=%@  (%llu ms)\n",
+                        [NSDate date],res,ack,(unsigned long long)total];
         NSString *path=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Logs/M575Toggle.log"];
         int logfd=open(path.fileSystemRepresentation,O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC,0600);
         if (logfd>=0) {

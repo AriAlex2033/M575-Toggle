@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 
 enum Scale {
     static let minimum = 100, maximum = 2000, step = 50
@@ -13,6 +14,22 @@ enum Scale {
     }
     static func valid(_ dpi: Int) -> Bool {
         (minimum...maximum).contains(dpi) && dpi % step == 0
+    }
+}
+
+// Options+ exposes the three callouts in wheel, front, back order. Refuse
+// to guess when the on-screen arrangement and that order disagree.
+enum AssignmentLayout {
+    static func index(for key: MouseKey, frames: [CGRect]) -> Int? {
+        guard frames.count == 3, frames.allSatisfy({ !$0.isEmpty && $0.midX.isFinite && $0.midY.isFinite }) else { return nil }
+        let middle = frames[0], front = frames[1], rear = frames[2]
+        guard middle.midX > max(front.midX, rear.midX), front.midY < rear.midY else { return nil }
+        switch key { case .middle: return 0; case .front: return 1; case .back: return 2 }
+    }
+
+    static func isFileAction(_ caption: String, label: String) -> Bool {
+        let title = caption.lowercased(), action = label.lowercased()
+        return !action.isEmpty && (title == action || title.hasPrefix(action + " "))
     }
 }
 
