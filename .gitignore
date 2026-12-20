@@ -39,3 +39,7 @@ speeds.json
 *.provisionprofile
 *.mobileprovision
 notary*.json
+
+# Local guide previews and Python caches
+/tmp/pdfs/
+__pycache__/

@@ -1,4 +1,7 @@
 <p align="center"><a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip"><img src="download.svg" width="440" alt="Download M575 Toggle 3.2.1 for macOS"></a></p>
+<p align="center">
+  <a href="../output/pdf/M575-Toggle-Quick-Start.pdf"><img src="../output/pdf/M575-Toggle-Quick-Start.png" width="860" alt="M575 Toggle quick start · 双语图解｜800 → 150 → 800 DPI"></a>
+</p>
 
 # M575 Toggle 3.2.1
 
@@ -69,3 +72,5 @@ With Xcode or the Xcode Command Line Tools installed, run these commands from th
 ```
 
 The local build produces `build/M575 Toggle.app` with an ad hoc signature. Move it to its intended location before assigning buttons. Automated tests run without a trackball. Verify the physical shortcut separately using the steps above. For universal builds, distribution signing and notarization, see [RELEASING.md](../RELEASING.md).
+
+To regenerate the [one-page guide](../output/pdf/M575-Toggle-Quick-Start.pdf) and its PNG preview on macOS, install ReportLab for Python 3 and Poppler, then run `python3 -B docs/quickstart.py` from the project directory. These tools are optional for building the app.

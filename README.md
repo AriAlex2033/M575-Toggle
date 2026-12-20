@@ -1,17 +1,50 @@
 <p align="center">
-  <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip"><img src="docs/download.svg" width="470" alt="下载 macOS 正式版 · Download M575 Toggle for macOS (ZIP)"></a>
+  <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip"><img src="docs/download.svg" width="470" alt="Download M575 Toggle for macOS · 下载 macOS 正式版"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip"><strong>直接下载 ZIP · Download v3.2.1</strong></a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/tag/v3.2.1">Release notes</a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip.sha256">SHA-256</a><br>
-  macOS 13+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; 已签名并公证 · Signed &amp; notarized
+  <a href="output/pdf/M575-Toggle-Quick-Start.pdf"><img src="output/pdf/M575-Toggle-Quick-Start.png" width="860" alt="M575 Toggle quick start · 双语图解｜800 → 150 → 800 DPI"></a>
+</p>
+<p align="center">
+  <a href="output/pdf/M575-Toggle-Quick-Start.pdf"><strong>Open the PDF · 查看双语图解</strong></a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip">Download v3.2.1 · 下载 ZIP</a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/tag/v3.2.1">Release notes</a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip.sha256">SHA-256</a> &nbsp;·&nbsp; <a href="LICENSE">GPL-3.0-only</a><br>
+  macOS 13+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; Signed &amp; notarized · 已签名并公证
 </p>
 
 <h1 align="center"><img src="Design/M575.png" width="42" alt="" align="absmiddle"> M575 Toggle</h1>
 <p align="center">
-  <strong>同一个键，按一次精细定位，再按一次快速移动。</strong><br>
-  Switch between precise and fast tracking with a single button.<br><br>
-  <a href="#中文快速上手">中文快速上手</a> · <a href="#english-quick-start">English quick start</a> · <a href="使用说明.md">中文完整教程</a> · <a href="docs/Guide.md">Full guide</a>
+  <a href="#english-quick-start">English quick start</a> · <a href="docs/Guide.md">Full guide</a> · <a href="#中文快速上手">中文快速上手</a> · <a href="使用说明.md">中文完整教程</a>
 </p>
+
+## Why M575 Toggle?
+
+On some Macs, the **Change pointer speed** action in Logi Options+ switches to the first speed and gets stuck there. That leaves you opening settings to return to normal speed after a precise edit.
+
+M575 Toggle lets Options+ handle the button press. It reads the trackball’s current hardware DPI, sets the other speed and checks the result. With the defaults, one press takes you from **800 to 150 DPI** for a precise selection. Press again to return to **800 DPI**.
+
+**Requirements** · macOS 13 or later, one **ERGO M575 for Business** connected over Bluetooth (`046D:B02F`) and [Logi Options+](https://www.logitech.com/en-us/software/logi-options-plus). The standard M575, M575S and USB receivers are currently unsupported.
+
+## English quick start
+
+1. **Install.** [Download the ZIP](https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip), unzip it and move `M575 Toggle.app` to Applications before opening it. If prompted, allow M575 Toggle under **System Settings → Privacy & Security → Input Monitoring**, then reopen it.
+2. **Choose two speeds.** Drag the sliders or enter two different values from 100 to 2000 DPI in steps of 50. Try each speed, then click **Save**.
+3. **Copy the path.** Choose **Button setup → Copy path**, then **Open Options+**. The path comes from the installation on your Mac. Paste the leading `~` as shown.
+4. **Assign the button.** In Options+, select the trackball and **All Applications**. Pick the front button, rear button or wheel click. Choose **Open File**. Press <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>G</kbd> in the file picker, paste the path and press Return. Select `M575 Toggle.dpi575` and click **Open**.
+5. **Test it.** Press twice and watch the DPI reading at the bottom left change and return. You can now close the settings window. Keep the Options+ background service running.
+
+> **Does the settings window open on every press?** Check whether you selected **Open Application**. Silent switching uses **Open File** with the `.dpi575` file. The diagram detects global bindings automatically. Manual selection only changes the diagram.
+
+[Full guide and troubleshooting](docs/Guide.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/AriAlex2033/M575-Toggle/issues/new/choose)
+
+## Privacy and license
+
+Input Monitoring lets the app receive DPI responses from the trackball. M575 Toggle reads Options+ button assignments without modifying them. It does not record keystrokes or pointer movement or send telemetry.
+
+Copyright © 2026 AriAlex2033. M575 Toggle, including the source code and the v3.2.1 macOS app, is free software licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). It comes without warranty.
+
+[Source for v3.2.1](https://github.com/AriAlex2033/M575-Toggle/tree/v3.2.1) · [Build and test](docs/Guide.md#build-and-test) · [Release process](RELEASING.md)
+
+M575 Toggle is an independent project and is not affiliated with Logitech.
+
+---
 
 ## 为什么做这个工具？
 
@@ -39,33 +72,12 @@ M575 Toggle 让 Options+ 负责响应按键。每次按下时，它读取轨迹�
 
 [完整中文教程与故障排查](使用说明.md) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/AriAlex2033/M575-Toggle/issues/new/choose)
 
-## Why M575 Toggle?
-
-On some Macs, the **Change pointer speed** action in Logi Options+ switches to the first speed and gets stuck there. That leaves you opening settings to return to normal speed after a precise edit.
-
-M575 Toggle lets Options+ handle the button press. It reads the trackball’s current hardware DPI, sets the other speed and checks the result. With the defaults, one press takes you from **800 to 150 DPI** for a precise selection. Press again to return to **800 DPI**.
-
-**Requirements** · macOS 13 or later, one **ERGO M575 for Business** connected over Bluetooth (`046D:B02F`) and [Logi Options+](https://www.logitech.com/en-us/software/logi-options-plus). The standard M575, M575S and USB receivers are currently unsupported.
-
-## English quick start
-
-1. **Install.** [Download the signed and notarized ZIP](https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip), unzip it and move `M575 Toggle.app` to Applications before opening it. If prompted, allow M575 Toggle under **System Settings → Privacy & Security → Input Monitoring**, then reopen it.
-2. **Choose two speeds.** Drag the sliders or enter two different values from 100 to 2000 DPI in steps of 50. Try each speed, then click **Save**.
-3. **Copy the path.** Choose **Button setup → Copy path**, then **Open Options+**. The path comes from the installation on your Mac. Paste the leading `~` as shown.
-4. **Assign the button.** In Options+, select the trackball and **All Applications**. Pick the front button, rear button or wheel click. Choose **Open File**. Press <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>G</kbd> in the file picker, paste the path and press Return. Select `M575 Toggle.dpi575` and click **Open**.
-5. **Test it.** Press twice and watch the DPI reading at the bottom left change and return. You can now close the settings window. Keep the Options+ background service running.
-
-> **Does the settings window open on every press?** Check whether you selected **Open Application**. Silent switching uses **Open File** with the `.dpi575` file. The diagram detects global bindings automatically. Manual selection only changes the diagram.
-
-[Full guide and troubleshooting](docs/Guide.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/AriAlex2033/M575-Toggle/issues/new/choose)
-
-## 隐私与源码 · Privacy and source
+## 隐私与许可
 
 输入监控权限用于接收轨迹球的 DPI 响应。应用只读查询 Options+ 按键配置，不记录键盘输入或指针轨迹，不发送遥测数据。
 
-Input Monitoring lets the app receive DPI responses from the trackball. It reads Options+ assignments without modifying them. It does not record keystrokes or pointer movement or send telemetry.
+版权所有 © 2026 AriAlex2033。M575 Toggle 的源代码和 v3.2.1 macOS 应用均按 [GNU 通用公共许可证第 3 版](LICENSE)（仅限第 3 版，`GPL-3.0-only`）发布，不提供任何担保。
 
-[从源码构建 · Build from source](docs/Guide.md#build-and-test) · [发布指南 · Release process](RELEASING.md)
+[v3.2.1 对应源码](https://github.com/AriAlex2033/M575-Toggle/tree/v3.2.1) · [从源码构建和测试](使用说明.md#从源码构建和测试) · [发布指南](RELEASING.md)
 
-M575 Toggle 是独立开发的工具，与罗技无隶属关系。<br>
-M575 Toggle is an independent project and is not affiliated with Logitech.
+M575 Toggle 是独立开发的工具，与罗技无隶属关系。
