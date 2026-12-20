@@ -94,11 +94,69 @@ private struct ButtonSetup: View {
     @ObservedObject var model: SettingsModel
     @State private var copied = false
     @State private var missing = false
+    private func step(_ number: Int, _ key: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Text(verbatim: String(number)).font(.system(size: 12, weight: .bold))
+                .foregroundStyle(.black).frame(width: 20, height: 20)
+                .background(Palette.aqua, in: Circle())
+            Text(model.t(key)).font(.system(size: 13)).lineSpacing(2).padding(.top, 1)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     var body: some View {
         let file = ActionFile.url
         let path = file.map { ActionFile.pickerPath($0) } ?? ""
         VStack(alignment: .leading, spacing: 13) {
-            Text(model.t("setup")).font(.system(size: 17, weight: .semibold))
+            HStack {
+                Text(model.t("setup")).font(.system(size: 17, weight: .semibold))
+                Spacer()
+                if let file {
+                    Button {
+                        NSWorkspace.shared.activateFileViewerSelecting([file])
+                    } label: {
+                        Label(model.t("revealAction"), systemImage: "folder")
+                            .font(.system(size: 12, weight: .medium)).foregroundStyle(Palette.aqua)
+                    }.buttonStyle(.plain)
+                }
+            }
+            if !model.map.invalidPaths.isEmpty {
+                Label(model.t("invalidPath"), systemImage: "exclamationmark.triangle.fill")
+                    .font(.system(size: 12, weight: .medium)).foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if file != nil {
+                step(1, "dynamicPathHint")
+                Text(verbatim: path).font(.system(size: 12, design: .monospaced))
+                    .textSelection(.enabled).lineLimit(4).truncationMode(.middle)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(11).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.black, in: RoundedRectangle(cornerRadius: 5))
+                    .help(path)
+                HStack(spacing: 10) {
+                    Button {
+                        NSPasteboard.general.clearContents()
+                        copied = NSPasteboard.general.setString(path, forType: .string)
+                    } label: {
+                        Text(model.t(copied ? "copied" : "copyPath"))
+                            .minimumScaleFactor(0.85).frame(maxWidth: .infinity)
+                    }.buttonStyle(ActionStyle(primary: true)).disabled(path.isEmpty)
+                    Button {
+                        if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.logi.optionsplus") {
+                            missing = !NSWorkspace.shared.open(url)
+                        } else { missing = true }
+                    } label: {
+                        Text(model.t("openOptions")).frame(maxWidth: .infinity)
+                    }.buttonStyle(ActionStyle())
+                }
+                if missing { Text(model.t("optionsMissing")).foregroundStyle(.orange) }
+                step(2, "setupStep")
+                step(3, "pasteStep")
+            } else {
+                Text(model.t("actionMissing")).foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Divider()
             Picker(model.t("display"), selection: $model.manual) {
                 Text(model.t("auto")).tag(MouseKey?.none)
                 ForEach(MouseKey.allCases, id: \.self) { key in
@@ -107,42 +165,7 @@ private struct ButtonSetup: View {
             }.pickerStyle(.menu)
             Text(model.t("manualNote")).font(.system(size: 12))
                 .foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
-            Divider()
-            Text(model.t("setupStep")).fixedSize(horizontal: false, vertical: true)
-            if let file {
-                Text(verbatim: path).font(.system(size: 12, design: .monospaced))
-                    .textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
-                    .padding(11).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(.black, in: RoundedRectangle(cornerRadius: 5))
-                Text(model.t("dynamicPathHint")).font(.system(size: 12))
-                    .foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
-                Button {
-                    NSWorkspace.shared.activateFileViewerSelecting([file])
-                } label: {
-                    Label(model.t("revealAction"), systemImage: "folder")
-                        .font(.system(size: 13, weight: .medium)).foregroundStyle(Palette.aqua)
-                }.buttonStyle(.plain)
-            } else {
-                Text(model.t("actionMissing")).foregroundStyle(.orange)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            HStack(spacing: 10) {
-                Button {
-                    NSPasteboard.general.clearContents()
-                    copied = NSPasteboard.general.setString(path, forType: .string)
-                } label: {
-                    Text(model.t(copied ? "copied" : "copyPath")).frame(maxWidth: .infinity)
-                }.buttonStyle(ActionStyle(primary: true)).disabled(path.isEmpty)
-                Button {
-                    if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.logi.optionsplus") {
-                        missing = !NSWorkspace.shared.open(url)
-                    } else { missing = true }
-                } label: {
-                    Text(model.t("openOptions")).frame(maxWidth: .infinity)
-                }.buttonStyle(ActionStyle())
-            }
-            if missing { Text(model.t("optionsMissing")).foregroundStyle(.orange) }
-        }.frame(width: 390).padding(20).background(Palette.charcoal)
+        }.frame(width: 414).padding(20).background(Palette.charcoal)
         .foregroundStyle(.white).preferredColorScheme(.dark)
     }
 }

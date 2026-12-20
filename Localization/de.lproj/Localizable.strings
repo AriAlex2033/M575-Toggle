@@ -49,11 +49,13 @@
 "display" = "Angezeigte Taste";
 "auto" = "Automatisch · Options+ global";
 "manualNote" = "Die manuelle Auswahl ändert nur die Abbildung. Weisen Sie die Taste in Logi Options+ zu.";
-"setupStep" = "Wählen Sie in Logi Options+ die vordere, hintere oder mittlere Taste und klicken Sie auf „Datei öffnen“. Drücken Sie im Dateidialog ⇧⌘G und fügen Sie den Pfad unten ein.";
-"dynamicPathHint" = "Der Pfad wird aus dem Installationsort auf diesem Mac ermittelt. ~ steht für Ihren Benutzerordner.";
+"setupStep" = "Wählen Sie in Options+ M575 → Alle Anwendungen. Wählen Sie die vordere, hintere oder mittlere Taste und dann „Datei öffnen“.";
+"dynamicPathHint" = "Kopieren Sie den vollständigen Pfad für diesen Mac.";
+"pasteStep" = "Klicken Sie rechts in das schwarze Pfadfeld. Drücken Sie ⌘A und dann ⌘V. Klicken Sie unten auf OK und drücken Sie die Taste zweimal zum Testen.";
+"invalidPath" = "Ungültiger Pfad. Kopieren Sie in den Tasteneinstellungen den vollständigen Pfad erneut in Options+.";
 "revealAction" = "Im Finder anzeigen";
 "actionMissing" = "Aktionsdatei nicht gefunden. Installieren Sie M575 Toggle erneut.";
-"copyPath" = "Pfad kopieren";
+"copyPath" = "Ganzen Pfad kopieren";
 "copied" = "Pfad kopiert";
 "openOptions" = "Options+ öffnen";
 "optionsMissing" = "Logi Options+ nicht gefunden.";

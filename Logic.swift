@@ -22,11 +22,12 @@ struct Diagram {
     var manual: MouseKey?
 
     var highlighted: Set<MouseKey> {
-        if let manual { return [manual] }
+        if let manual { return map.invalidPaths.contains(manual) ? [] : [manual] }
         return map.available ? map.active : []
     }
 
     var hint: String {
+        if !map.invalidPaths.isEmpty { return "invalidPath" }
         if manual != nil { return "manualHint" }
         if !map.available { return "noMap" }
         guard let key = highlighted.first else { return "unbound" }

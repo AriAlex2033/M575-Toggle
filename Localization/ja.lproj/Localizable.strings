@@ -49,11 +49,13 @@
 "display" = "表示するボタン";
 "auto" = "自動 · Options+ の全体設定";
 "manualNote" = "手動で選んでも図の表示だけが変わります。実際のボタンは Logi Options+ で設定してください。";
-"setupStep" = "Logi Options+ で前側、後側、中央のいずれかのボタンを選び、「ファイルを開く」をクリックします。ファイル選択画面で ⇧⌘G を押し、下のパスを貼り付けます。";
-"dynamicPathHint" = "パスはこの Mac のインストール先から自動生成されます。~ は現在のユーザのホームフォルダです。";
+"setupStep" = "Options+ で M575 → すべてのアプリケーションを選択します。前・後・ホイールのいずれかのボタンで「ファイルを開く」を選びます。";
+"dynamicPathHint" = "この Mac のインストール先に合わせたフルパスをコピーします。";
+"pasteStep" = "右の黒いパス欄で ⌘A、⌘V の順に押します。下の「OK」をクリックし、設定したボタンを 2 回押して確認します。";
+"invalidPath" = "パスが無効です。ボタン設定でフルパスをコピーし、Options+ に貼り直してください。";
 "revealAction" = "Finder に表示";
 "actionMissing" = "アクションファイルが見つかりません。M575 Toggle を再インストールしてください。";
-"copyPath" = "パスをコピー";
+"copyPath" = "フルパスをコピー";
 "copied" = "コピーしました";
 "openOptions" = "Options+ を開く";
 "optionsMissing" = "Logi Options+ が見つかりません。";

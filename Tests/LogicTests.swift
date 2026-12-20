@@ -7,15 +7,23 @@ struct LogicTests {
         for homePath in ["/Users/alex", "/Users/lin chen", "/Volumes/Data/用户/小明"] {
             let home = URL(fileURLWithPath: homePath, isDirectory: true)
             let file = home.appendingPathComponent(suffix)
-            let path = ActionFile.pickerPath(file, home: home)
-            precondition(path == "~/" + suffix && ActionFile.resolve(path, home: home)?.path == file.path)
-            for absolute in ["/" + suffix, "/Volumes/Tools/" + suffix, homePath + "-other/" + suffix] {
+            let path = ActionFile.pickerPath(file)
+            precondition(path == homePath + "/" + suffix && ActionFile.resolve(path)?.path == file.path)
+            for absolute in ["/" + suffix, "/Volumes/Tools/" + suffix, "/Volumes/100% #1/测试 甲/" + suffix, homePath + "-other/" + suffix] {
                 let other = URL(fileURLWithPath: absolute)
-                precondition(ActionFile.pickerPath(other, home: home) == absolute)
-                precondition(ActionFile.resolve(absolute, home: home)?.path == absolute)
+                precondition(ActionFile.pickerPath(other) == absolute)
+                precondition(ActionFile.resolve(absolute)?.path == absolute)
             }
         }
         precondition(ActionFile.resolve("~another/secret") == nil && ActionFile.resolve("relative") == nil)
+        for invalid in ["~/" + suffix, "\\~/" + suffix, "Applications/Mouse", "/bad\0/path"] {
+            precondition(ActionFile.resolve(invalid) == nil)
+        }
+        let legacy = ButtonMap(available: true, invalidPaths: [.front])
+        for manual in [nil, MouseKey.front] {
+            let diagram = Diagram(map: legacy, manual: manual)
+            precondition(diagram.highlighted.isEmpty && diagram.hint == "invalidPath")
+        }
         print("Action paths passed (3 different home folders, system and custom installs)")
         precondition(Scale.intervals == 38 && Scale.value(0.5) == 1050)
         precondition(Scale.position(-10) == 0 && Scale.position(5000) == 1)
@@ -69,7 +77,8 @@ struct LogicTests {
         let english = Strings.read(.en, from: resources)
         let keys = Set(english.keys)
         precondition(keys.count >= 82 && labelKeys.isSubset(of: keys))
-        let errors = try String(contentsOf: root.appendingPathComponent("Toggle.m")).components(separatedBy: "\"")
+        precondition(Set(["copyPath","pasteStep","dynamicPathHint","invalidPath"]).isSubset(of: keys))
+        let errors = try String(contentsOf: root.appendingPathComponent("Toggle.m"), encoding: .utf8).components(separatedBy: "\"")
             .filter { $0.hasPrefix("error.") }
         precondition(!errors.isEmpty && Set(errors).isSubset(of: keys))
         for language in languages {

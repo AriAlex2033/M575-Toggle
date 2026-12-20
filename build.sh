@@ -37,6 +37,10 @@ binary="$bundle/Contents/MacOS/M575Toggle"
 mkdir -p "$bundle/Contents/MacOS" "$resources"
 cp Info.plist "$bundle/Contents/"
 cp Design/M575.icns "$resources/"
+cp LICENSE "$resources/LICENSE.txt"
+printf '%s\n' 'M575 Toggle - Copyright (C) 2026 AriAlex2033' \
+    'GNU General Public License version 3 only (GPL-3.0-only). No warranty.' \
+    'https://github.com/AriAlex2033/M575-Toggle' > "$resources/NOTICE.txt"
 printf 'M575 Toggle\n' > "$resources/M575 Toggle.dpi575"
 
 count=$(plutil -extract CFBundleLocalizations raw -o - Info.plist)

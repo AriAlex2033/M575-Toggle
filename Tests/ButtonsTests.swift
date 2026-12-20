@@ -73,6 +73,14 @@ struct ButtonsTests {
         let f = slot(front, "open_file", path: action.path)
         let b = slot(back, "open_file", path: action.path)
         let m = slot(middle, "open_file", path: action.path)
+        let oldPath = "~/Applications/M575 Toggle.app/Contents/Resources/M575 Toggle.dpi575"
+        for stale in [oldPath, "\\" + oldPath, "/old/" + oldPath, "\"" + oldPath + "\""] {
+            try check(settings([slot(front, "open_file", path: stale), b,
+                                slot(middle, "open_file", path: "~/Documents/unrelated.txt")]),
+                      ButtonMap(available: true, active: [.back],
+                                captions: [.front: "open_file", .back: "open_file", .middle: "open_file"],
+                                invalidPaths: [.front]))
+        }
         try check(settings([f, slot(back, "osx_screen_capture"), slot(middle, "middle_button")], app: [b]),
                   ButtonMap(available: true, active: [.front],
                             captions: [.front: "open_file", .back: "osx_screen_capture", .middle: "middle_button"]))

@@ -49,11 +49,13 @@
 "display" = "Botón mostrado";
 "auto" = "Auto · Ajustes globales de Options+";
 "manualNote" = "La selección manual solo cambia el diagrama. Asigna el botón en Logi Options+.";
-"setupStep" = "En Logi Options+, elige el botón delantero, trasero o central y haz clic en «Abrir archivo». En el selector de archivos, pulsa ⇧⌘G y pega la ruta de abajo.";
-"dynamicPathHint" = "La ruta se genera según la ubicación de la app en este Mac. ~ indica tu carpeta de inicio.";
+"setupStep" = "En Options+, elige M575 → Todas las aplicaciones. Selecciona el botón delantero, trasero o central y elige «Abrir archivo».";
+"dynamicPathHint" = "Copia la ruta completa de la app en este Mac.";
+"pasteStep" = "Haz clic en el campo negro de la derecha. Pulsa ⌘A y luego ⌘V. Haz clic en Aceptar abajo y pulsa dos veces el botón para probarlo.";
+"invalidPath" = "Ruta incorrecta. Abre los ajustes de botones y vuelve a pegar la ruta completa en Options+.";
 "revealAction" = "Mostrar en el Finder";
 "actionMissing" = "No se encontró el archivo de acción. Vuelve a instalar M575 Toggle.";
-"copyPath" = "Copiar ruta";
+"copyPath" = "Copiar ruta completa";
 "copied" = "Ruta copiada";
 "openOptions" = "Abrir Options+";
 "optionsMissing" = "No se encontró Logi Options+.";

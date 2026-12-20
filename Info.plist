@@ -11,9 +11,9 @@
 	<key>CFBundleIdentifier</key>
 	<string>local.ari.M575Toggle</string>
 	<key>CFBundleShortVersionString</key>
-	<string>3.2.1</string>
+	<string>3.2.2</string>
 	<key>CFBundleVersion</key>
-	<string>6</string>
+	<string>7</string>
 	<key>CFBundleIconFile</key>
 	<string>M575.icns</string>
 	<key>CFBundlePackageType</key>

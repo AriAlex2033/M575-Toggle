@@ -49,11 +49,13 @@
 "display" = "Bouton affiché";
 "auto" = "Auto · Réglages globaux Options+";
 "manualNote" = "La sélection manuelle ne modifie que le schéma. Attribuez le bouton dans Logi Options+.";
-"setupStep" = "Dans Logi Options+, choisissez le bouton avant, arrière ou central et cliquez sur « Ouvrir un fichier ». Dans la fenêtre de sélection, appuyez sur ⇧⌘G et collez le chemin ci-dessous.";
-"dynamicPathHint" = "Le chemin est généré selon l’emplacement de l’app sur ce Mac. ~ désigne votre dossier de départ.";
+"setupStep" = "Dans Options+, choisissez M575 → Toutes les applications. Sélectionnez le bouton avant, arrière ou central, puis « Ouvrir un fichier ».";
+"dynamicPathHint" = "Copiez le chemin complet de l’app sur ce Mac.";
+"pasteStep" = "Cliquez dans le champ noir à droite. Appuyez sur ⌘A, puis ⌘V. Cliquez sur OK en bas et appuyez deux fois sur le bouton pour tester.";
+"invalidPath" = "Chemin incorrect. Ouvrez le réglage des boutons et collez à nouveau le chemin complet dans Options+.";
 "revealAction" = "Afficher dans le Finder";
 "actionMissing" = "Fichier d’action introuvable. Réinstallez M575 Toggle.";
-"copyPath" = "Copier le chemin";
+"copyPath" = "Copier le chemin complet";
 "copied" = "Chemin copié";
 "openOptions" = "Ouvrir Options+";
 "optionsMissing" = "Logi Options+ introuvable.";

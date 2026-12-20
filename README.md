@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip"><img src="docs/download.svg" width="470" alt="Download M575 Toggle for macOS · 下载 macOS 正式版"></a>
+  <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.2/M575-Toggle-3.2.2-macOS-universal.zip"><img src="docs/download.svg" width="470" alt="Download M575 Toggle for macOS · 下载 macOS 正式版"></a>
 </p>
 <p align="center">
   <a href="output/pdf/M575-Toggle-Quick-Start.pdf"><img src="output/pdf/M575-Toggle-Quick-Start.png" width="860" alt="M575 Toggle quick start · 双语图解｜800 → 150 → 800 DPI"></a>
 </p>
 <p align="center">
-  <a href="output/pdf/M575-Toggle-Quick-Start.pdf"><strong>Open the PDF · 查看双语图解</strong></a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip">Download v3.2.1 · 下载 ZIP</a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/tag/v3.2.1">Release notes</a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip.sha256">SHA-256</a> &nbsp;·&nbsp; <a href="LICENSE">GPL-3.0-only</a><br>
+  <a href="output/pdf/M575-Toggle-Quick-Start.pdf"><strong>Open the PDF · 查看双语图解</strong></a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.2/M575-Toggle-3.2.2-macOS-universal.zip">Download v3.2.2 · 下载 ZIP</a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/tag/v3.2.2">Release notes</a> &nbsp;·&nbsp; <a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.2/M575-Toggle-3.2.2-macOS-universal.zip.sha256">SHA-256</a> &nbsp;·&nbsp; <a href="LICENSE">GPL-3.0-only</a><br>
   macOS 13+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; Signed &amp; notarized · 已签名并公证
 </p>
 
@@ -24,13 +24,14 @@ M575 Toggle lets Options+ handle the button press. It reads the trackball’s cu
 
 ## English quick start
 
-1. **Install.** [Download the ZIP](https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip), unzip it and move `M575 Toggle.app` to Applications before opening it. If prompted, allow M575 Toggle under **System Settings → Privacy & Security → Input Monitoring**, then reopen it.
+1. **Install.** [Download the ZIP](https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.2/M575-Toggle-3.2.2-macOS-universal.zip), unzip it and move `M575 Toggle.app` to Applications before opening it. If prompted, allow M575 Toggle under **System Settings → Privacy & Security → Input Monitoring**, then reopen it.
 2. **Choose two speeds.** Drag the sliders or enter two different values from 100 to 2000 DPI in steps of 50. Try each speed, then click **Save**.
-3. **Copy the path.** Choose **Button setup → Copy path**, then **Open Options+**. The path comes from the installation on your Mac. Paste the leading `~` as shown.
-4. **Assign the button.** In Options+, select the trackball and **All Applications**. Pick the front button, rear button or wheel click. Choose **Open File**. Press <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>G</kbd> in the file picker, paste the path and press Return. Select `M575 Toggle.dpi575` and click **Open**.
-5. **Test it.** Press twice and watch the DPI reading at the bottom left change and return. You can now close the settings window. Keep the Options+ background service running.
+3. **Copy the full path on this Mac.** In M575 Toggle, click **Button setup → Copy full path**, then **Open Options+**.
+4. **Choose a button.** In Logi Options+, select **M575 → Buttons → All Applications**. Pick the front button, rear button or wheel click. Choose **Open File**. If the button already shows **Open File**, click **Edit**.
+5. **Replace the path and confirm.** Click the black field above **Browse File** on the right. Press <kbd>⌘A</kbd> to select all, then <kbd>⌘V</kbd> to paste. The path must start with `/` and end in `M575 Toggle.dpi575`. Leave spaces intact and omit quotation marks. **Click OK at the bottom of the panel.**
+6. **Test it.** Return to M575 Toggle. Press the assigned button once, wait for the DPI reading at the bottom left to change, then press again. It should return to the starting speed. You can close the settings window and leave the Options+ background service running.
 
-> **Does the settings window open on every press?** Check whether you selected **Open Application**. Silent switching uses **Open File** with the `.dpi575` file. The diagram detects global bindings automatically. Manual selection only changes the diagram.
+> **Upgrading from 3.2.1?** Options+ can save a path starting with `~/` without resolving it. Even if the button shows the right file name, it may do nothing. After upgrading, repeat steps 3–6 for each affected button. M575 Toggle leaves existing Options+ assignments untouched.
 
 [Full guide and troubleshooting](docs/Guide.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/AriAlex2033/M575-Toggle/issues/new/choose)
 
@@ -38,9 +39,9 @@ M575 Toggle lets Options+ handle the button press. It reads the trackball’s cu
 
 Input Monitoring lets the app receive DPI responses from the trackball. M575 Toggle reads Options+ button assignments without modifying them. It does not record keystrokes or pointer movement or send telemetry.
 
-Copyright © 2026 AriAlex2033. M575 Toggle, including the source code and the v3.2.1 macOS app, is free software licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). It comes without warranty.
+Copyright © 2026 AriAlex2033. M575 Toggle, including the source code and the v3.2.2 macOS app, is free software licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). It comes without warranty.
 
-[Source for v3.2.1](https://github.com/AriAlex2033/M575-Toggle/tree/v3.2.1) · [Build and test](docs/Guide.md#build-and-test) · [Release process](RELEASING.md)
+[Source for v3.2.2](https://github.com/AriAlex2033/M575-Toggle/tree/v3.2.2) · [Build and test](docs/Guide.md#build-and-test) · [Release process](RELEASING.md)
 
 M575 Toggle is an independent project and is not affiliated with Logitech.
 
@@ -62,13 +63,14 @@ M575 Toggle 让 Options+ 负责响应按键。每次按下时，它读取轨迹�
 
 ## 中文快速上手
 
-1. **安装。** [下载正式版 ZIP](https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip)，解压后将 `M575 Toggle.app` 拖进「应用程序」再打开。若提示等待授权，在「系统设置 → 隐私与安全 → 输入监控」里允许 M575 Toggle，重新打开应用。
+1. **安装。** [下载正式版 ZIP](https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.2/M575-Toggle-3.2.2-macOS-universal.zip)，解压后将 `M575 Toggle.app` 拖进「应用程序」再打开。若提示等待授权，在「系统设置 → 隐私与安全 → 输入监控」里允许 M575 Toggle，重新打开应用。
 2. **选速度。** 拖动滑条或直接输入两个不同的值，范围为 100–2000 DPI，每步 50 DPI。分别试用，满意后点「保存设置」。
-3. **复制路径。** 在 M575 Toggle 中点「按键设置 → 复制路径」，再点「打开 Options+」。路径根据本机安装位置生成，开头的 `~` 可以原样粘贴。
-4. **绑定按键。** 在 Options+ 选择轨迹球和「所有应用程序」，选前键、后键或滚轮中键。指定 **「打开文件」**，在文件选择框按 <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>G</kbd>，粘贴路径并按回车，选中 `M575 Toggle.dpi575` 后点「打开」。
-5. **验证。** 按两次绑定的键，查看左下角 DPI 是否来回切换。确认后可以关闭设置窗口，保留 Options+ 后台服务即可。
+3. **在本机复制完整路径。** 在 M575 Toggle 中点「按键设置 → 复制完整路径」，再点「打开 Options+」。
+4. **选键。** 在 Logi Options+ 中选择「M575 → 按钮 → 所有应用程序」。点前键、后键或滚轮中键，选择 **「打开文件」**。如果按键已显示「打开文件」，点「编辑」。
+5. **替换路径并确认。** 点击右侧「浏览文件」上方的黑色输入框，按 <kbd>⌘A</kbd> 全选，再按 <kbd>⌘V</kbd> 粘贴。路径应以 `/` 开头、以 `M575 Toggle.dpi575` 结尾。保留空格，不加引号。**最后点面板底部的「确定」。**
+6. **验证。** 回到 M575 Toggle，按一下刚绑定的实体键，等左下角 DPI 变化后再按一下。读数应回到起始值。之后可以关闭设置窗口，保留 Options+ 后台服务即可。
 
-> **按键弹出了设置窗口？** 检查是否选成了「打开应用程序」。要静默切速，请选择「打开文件」并指向 `.dpi575`。示意图默认识别全局绑定，手动切换示意图只改变显示。
+> **从 3.2.1 升级？** Options+ 可能原样保存以 `~/` 开头的路径，导致按键上显示的文件名正确，按下去却没反应。升级不会自动修改 Options+ 的绑定。请对每个受影响的按键重新执行第 3–6 步。
 
 [完整中文教程与故障排查](使用说明.md) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/AriAlex2033/M575-Toggle/issues/new/choose)
 
@@ -76,8 +78,8 @@ M575 Toggle 让 Options+ 负责响应按键。每次按下时，它读取轨迹�
 
 输入监控权限用于接收轨迹球的 DPI 响应。应用只读查询 Options+ 按键配置，不记录键盘输入或指针轨迹，不发送遥测数据。
 
-版权所有 © 2026 AriAlex2033。M575 Toggle 的源代码和 v3.2.1 macOS 应用均按 [GNU 通用公共许可证第 3 版](LICENSE)（仅限第 3 版，`GPL-3.0-only`）发布，不提供任何担保。
+版权所有 © 2026 AriAlex2033。M575 Toggle 的源代码和 v3.2.2 macOS 应用均按 [GNU 通用公共许可证第 3 版](LICENSE)（仅限第 3 版，`GPL-3.0-only`）发布，不提供任何担保。
 
-[v3.2.1 对应源码](https://github.com/AriAlex2033/M575-Toggle/tree/v3.2.1) · [从源码构建和测试](使用说明.md#从源码构建和测试) · [发布指南](RELEASING.md)
+[v3.2.2 对应源码](https://github.com/AriAlex2033/M575-Toggle/tree/v3.2.2) · [从源码构建和测试](使用说明.md#从源码构建和测试) · [发布指南](RELEASING.md)
 
 M575 Toggle 是独立开发的工具，与罗技无隶属关系。

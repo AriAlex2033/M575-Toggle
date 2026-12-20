@@ -1,9 +1,9 @@
-<p align="center"><a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip"><img src="download.svg" width="440" alt="Download M575 Toggle 3.2.1 for macOS"></a></p>
+<p align="center"><a href="https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.2/M575-Toggle-3.2.2-macOS-universal.zip"><img src="download.svg" width="440" alt="Download M575 Toggle 3.2.2 for macOS"></a></p>
 <p align="center">
   <a href="../output/pdf/M575-Toggle-Quick-Start.pdf"><img src="../output/pdf/M575-Toggle-Quick-Start.png" width="860" alt="M575 Toggle quick start · 双语图解｜800 → 150 → 800 DPI"></a>
 </p>
 
-# M575 Toggle 3.2.1
+# M575 Toggle 3.2.2
 
 [Home](../README.md) · [简体中文](../使用说明.md)
 
@@ -14,30 +14,16 @@ Logi Options+ opens a small action file on each press. M575 Toggle reads the cur
 ## Compatibility
 
 - M575 Toggle targets macOS 13 or later. Button shortcuts also require a compatible version of [Logi Options+](https://www.logitech.com/en-us/software/logi-options-plus). Keep its background service running.
-- Connect **one ERGO M575 for Business over Bluetooth** (vendor ID `046D`, product ID `B02F`). Version 3.2.1 only addresses that device ID. USB receivers, the standard M575 and the M575S are outside its supported scope.
+- Connect **one ERGO M575 for Business over Bluetooth** (vendor ID `046D`, product ID `B02F`). Version 3.2.2 only addresses that device ID. USB receivers, the standard M575 and the M575S are outside its supported scope.
 - If the app requests permission, enable **M575 Toggle** in **System Settings → Privacy & Security → Input Monitoring**, then reopen it.
 
 ## Install or upgrade
 
-[Download the signed and notarized macOS ZIP](https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.1/M575-Toggle-3.2.1-macOS-universal.zip) and double-click to extract it. On the release page, choose the file ending in `macOS-universal.zip`. The “Source code” archives contain the project files.
+[Download the signed and notarized macOS ZIP](https://github.com/AriAlex2033/M575-Toggle/releases/download/v3.2.2/M575-Toggle-3.2.2-macOS-universal.zip) and double-click to extract it. On the release page, choose the file ending in `macOS-universal.zip`. The “Source code” archives contain the project files.
 
-Put `M575 Toggle.app` in Applications or another permanent location before assigning buttons. When upgrading, replace the previous copy at the same location with the same name. This keeps your saved speeds and button assignments. Moving or renaming the app requires updating the file path for each assigned button.
+Move `M575 Toggle.app` to Applications or another permanent location, then open it. To upgrade, quit the app and replace the old copy in the same location. Your saved speeds will carry over. If you move or rename the app, update each button assignment.
 
-## Assign a button
-
-1. Open the installed copy of M575 Toggle on the Mac where you use the trackball.
-2. Choose **Button setup → Copy path**. Use the path copied on this Mac. A path from a screenshot or another Mac may point to a different installation.
-3. Click **Open Options+**. Select the trackball, open **Buttons** and choose the global **All Applications** profile.
-4. Select the front button, rear button or wheel click. Choose **Open File**. In the macOS file picker, press **⇧⌘G**, paste with **⌘V** and press **Return**. Confirm the selected file is `M575 Toggle.dpi575`, then click **Open**.
-5. Return to M575 Toggle and click the connection status at bottom left to refresh. Press the assigned button once, wait for the displayed DPI to change, then press it again. With the defaults, the readings should alternate between 150 and 800 DPI.
-
-**Why does the path start with `~/`?** When the app is inside your home folder, both the displayed path and the clipboard use `~/` for that folder. Paste it as shown. If you installed the app elsewhere, such as in `/Applications`, M575 Toggle uses the actual installation path automatically.
-
-**Prefer to select the file visually?** Choose **Button setup → Show in Finder**, then drag the selected `M575 Toggle.dpi575` file into the Options+ file picker and click **Open**.
-
-You can assign the same file to multiple buttons. They share one pair of speeds. To undo a binding, restore that button’s previous action in Options+.
-
-**Auto · Options+ global** is the default under **Button setup**. The diagram highlights buttons assigned to this copy’s action file in the global profile. A manual choice only changes the diagram. App-specific profiles can override the global action, so check the profile for the foreground app if a shortcut works only in some apps.
+> **Already using 3.2.1?** If Options+ saved a path beginning with `~/`, it may show the right file name but fail to open the file. Version 3.2.2 copies the full path. It leaves your existing Options+ settings untouched. Follow [Assign a button](#assign-a-button) once for each affected button. Working assignments can stay as they are.
 
 ## Set and try speeds
 
@@ -46,11 +32,46 @@ You can assign the same file to multiple buttons. They share one pair of speeds.
 - Click **Save** or press **⌘S**. To return to 150 and 800 DPI, choose **Reset to defaults** and save. If you save while disconnected, reconnect and press the assigned button.
 - The globe menu at the top right offers **Follow System**, English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French and Spanish.
 
+## Assign a button
+
+### 1. Copy the path in M575 Toggle
+
+On the Mac connected to the trackball, choose **Button setup → Copy full path**. Click **Open Options+**. The copied path points to the action file inside this installation. If it contains your Mac account name, that is normal. Copy a fresh path on each Mac.
+
+### 2. Choose the action in Logi Options+
+
+1. Select the **M575** and open **Buttons**. Choose **All Applications** at the top (four circles).
+2. Click the marker on the **front button**, **rear button** or **wheel**. Only the button you choose will change.
+3. Choose **Open File**. If the marker already says **Open File** and shows `M575 Toggle.dpi575`, click **Edit** to inspect the saved path.
+
+### 3. Paste into the black field and click OK
+
+1. On the right, click **inside the black field above Browse File**. For this method, leave the file browser closed.
+2. Press **⌘A** to select the entire old path, then **⌘V** to replace it. Keep all spaces. Do not add quotation marks or backslashes.
+3. Check that the first character is `/` and the file name at the end is `M575 Toggle.dpi575`. Common starting folders are `/Applications/` and `/Users/`. If the path starts with `~/`, copy it again from the installed 3.2.2 app. Deleting just the `~` could point to the wrong folder.
+4. **Click the turquoise OK button at the bottom of the panel.** The label on the mouse diagram alone does not confirm that the file opens.
+
+**If you prefer the macOS file picker**, click **Browse File**. Once the picker opens, press **⇧⌘G**, paste the full path with **⌘V** and press **Return**. Select `M575 Toggle.dpi575`, click **Open**, then click **OK** in Options+. The **⇧⌘G** shortcut is only for the macOS file picker.
+
+### 4. Check both directions
+
+Return to M575 Toggle. Click the connection status at the bottom left to refresh. Press the assigned button, roll the ball and wait for the DPI reading to change. Press again to go back. Starting at the faster default, you should see **800 → 150 → 800 DPI**. If you saved a different pair, use your own readings.
+
+You can now close the settings window. Keep the Options+ background service running. You can bind the same file to more buttons by repeating the steps. To undo a binding, restore that button’s previous action in Options+.
+
+**Auto · Options+ global** under **Button setup** highlights global assignments for this installation. Choosing a button manually changes the diagram only. To change the actual shortcut, use Options+.
+
 ## If the button does not switch speeds
 
-If the app still asks for Input Monitoring after an upgrade, quit it, remove only the old M575 Toggle entry from Input Monitoring, add and enable your installed copy, then reopen the app.
+| What happens | What to check |
+| --- | --- |
+| Both **Try** buttons work, but the physical button does nothing | Open the button’s **Edit** panel in Options+. Replace the entire path with a new copy and click **OK**. Check that Options+ is running. |
+| Pressing the button opens the settings window | Choose **Open File** and the bundled `.dpi575` file. **Open Application** launches the settings window. |
+| Only one speed works | Check that the two saved speeds differ and that the button uses **Open File**. **Change pointer speed** uses Logitech’s own switching behavior. |
+| Switching fails in only one app | Check whether that app has its own Options+ profile overriding **All Applications**. |
+| Neither **Try** button works | Check the Bluetooth connection, device ID and Input Monitoring permission under [Compatibility](#compatibility). |
 
-First try both speeds in the settings window. If neither works, check the Bluetooth model, connection and Input Monitoring permission above. If both work, check the assignment in Options+. **Open App** launches the settings window. **Change pointer speed** uses Logitech’s own switching behavior. The action for this utility is **Open File** with the bundled `.dpi575` file.
+If the app still asks for Input Monitoring after an upgrade, quit it, remove only the old M575 Toggle entry from Input Monitoring, add and enable your installed copy, then reopen the app.
 
 ## Local data
 

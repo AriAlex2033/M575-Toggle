@@ -1,7 +1,7 @@
 import Foundation
 import SQLite3
 
-// Keep the file dialog path separate from the canonical URL used to validate a trigger.
+// The Options+ text field stores a literal filesystem path, not a shell expression.
 enum ActionFile {
     static var url: URL? {
         guard let file = Bundle.main.url(forResource: "M575 Toggle", withExtension: "dpi575"),
@@ -9,20 +9,21 @@ enum ActionFile {
         return file
     }
 
-    static func pickerPath(_ file: URL, home: URL = FileManager.default.homeDirectoryForCurrentUser) -> String {
-        let base = home.standardizedFileURL.path
-        let path = file.standardizedFileURL.path
-        guard base != "/", path.hasPrefix(base + "/") else { return path }
-        return "~" + String(path.dropFirst(base.count))
+    static func pickerPath(_ file: URL) -> String {
+        // Bundle URLs come from this installation. Preserve spaces and Unicode verbatim.
+        file.path
     }
 
-    static func resolve(_ path: String, home: URL = FileManager.default.homeDirectoryForCurrentUser) -> URL? {
-        guard !path.utf8.contains(0) else { return nil }
-        if path.hasPrefix("~/") {
-            return home.appendingPathComponent(String(path.dropFirst(2)), isDirectory: false)
-        }
-        guard path.hasPrefix("/") else { return nil }
+    static func resolve(_ path: String) -> URL? {
+        guard path.hasPrefix("/"), !path.utf8.contains(0) else { return nil }
         return URL(fileURLWithPath: path, isDirectory: false)
+    }
+
+    static func looksLikeAction(_ path: String) -> Bool {
+        // Diagnose a stale or pasted shorthand binding, but never execute a repaired guess.
+        let trimmed = path.trimmingCharacters(in: .whitespacesAndNewlines)
+            .trimmingCharacters(in: CharacterSet(charactersIn: "\"'“”"))
+        return trimmed.hasSuffix(".app/Contents/Resources/M575 Toggle.dpi575")
     }
 }
 
@@ -34,6 +35,7 @@ struct ButtonMap: Equatable {
     var available = false
     var active: Set<MouseKey> = []
     var captions: [MouseKey: String] = [:]
+    var invalidPaths: Set<MouseKey> = []
 
     private static let slots: [String: MouseKey] = [
         "m575-2b02f_c86": .front,
@@ -99,9 +101,12 @@ struct ButtonMap: Equatable {
             guard preset == "open_file", let card = slot["card"] as? Object,
                   card["id"] as? String == cardID,
                   let macro = card["macro"] as? Object, macro["type"] as? String == "OPEN_FILE_FOLDER",
-                  let file = macro["openFileFolder"] as? Object, let path = file["path"] as? String,
-                  ActionFile.resolve(path)?.resolvingSymlinksInPath() == action else { continue }
-            map.active.insert(key)
+                  let file = macro["openFileFolder"] as? Object, let path = file["path"] as? String else { continue }
+            if ActionFile.resolve(path)?.resolvingSymlinksInPath() == action {
+                map.active.insert(key)
+            } else if ActionFile.looksLikeAction(path) {
+                map.invalidPaths.insert(key)
+            }
         }
         return map
     }

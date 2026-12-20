@@ -1,6 +1,18 @@
-# M575 Toggle 3.2.1
+# M575 Toggle 3.2.2
 
 [Setup](README.md) · [中文使用说明](使用说明.md)
+
+## 3.2.2 · English
+
+- **Button setup → Copy full path** copies the absolute path to the action file on this Mac. This fixes a case where Options+ kept a literal `~/` and the button appeared assigned but did nothing.
+- The diagram flags invalid paths to the action file in the global Options+ profile. M575 Toggle leaves your assignments untouched.
+- **Upgrading from 3.2.1?** For each affected button, choose **Open File → Edit** in Options+. Click the black field above **Browse File**, press **⌘A** then **⌘V** to replace the old path with the new copy and click **OK** at the bottom. Press twice to verify. See the [illustrated guide](output/pdf/M575-Toggle-Quick-Start.pdf).
+
+## 3.2.2 · 简体中文
+
+- 「按键设置 → 复制完整路径」改为复制这台 Mac 上动作文件的绝对路径，修复 Options+ 原样保存 `~/` 后看似已绑定、按键却没有反应的问题。
+- 应用会提示 Options+ 全局配置中的无效动作文件路径，不会自动修改已有绑定。
+- **从 3.2.1 升级时**，请重新复制完整路径。在 Options+ 中点失效按键的「打开文件 → 编辑」，点击「浏览文件」上方的黑色输入框，按 **⌘A** 全选、**⌘V** 替换，再点底部「确定」。按两次实体键确认能切回原档。详见[双语图解](output/pdf/M575-Toggle-Quick-Start.pdf)。
 
 ## 3.2.1 · English
 
